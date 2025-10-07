@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Peliculas</title>
+    <!--Boostrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#">Gestión de Pelicula</a>
+     
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                  aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+     
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+     
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h4 text-primary">Listado de Pelicula</h2>
+          
+          <button class="btn btn-primary" id="btnAdd" data-bs-toggle="modal" data-bs-target="#itemModal">
+            <i class="bi bi-plus-lg me-1"></i> Agregar Pelicula
+          </button>
+        </div>
+     
+        <div class="row mb-3 align-items-center">
+            <div class="col-auto">
+                <label for="pageSize" class="form-label mb-0">Mostrar:</label>
+            </div>
+            <div class="col-auto">
+                <select id="pageSize" class="form-select w-auto">
+                    <option value="2">2</option>
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover shadow-sm" id="itemsTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Titulo</th>
+                        <th>Director</th>
+                        <th>Genero</th>
+                        <th>Año Estreno</th>
+                        <th>Duracion</th>
+                        <th>Fecha Creacion</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+     
+        <nav>
+          <ul class="pagination justify-content-center my-4" id="pagination"></ul>
+        </nav>
+      </div>
+     
+      <div class="modal fade" id="itemModal" tabindex="-1" aria-labelledby="itemModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+              <h5 class="modal-title" id="itemModalLabel">Agregar Pelicula</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <form id="movieForm">
+              <input type="hidden" id="movieId" />
+     
+              <div class="modal-body">
+                
+                <div class="mb-3">
+                  <label for="movieName" class="form-label">Titulo <span style="color:red">*</span></label>
+                  <input type="text" class="form-control" id="movieName" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="movieDirector" class="form-label">Director <span style="color:red">*</span></label>
+                    <input type="text" class="form-control" id="movieDirector" required />
+                  </div>
+     
+                <div class="mb-3">
+                    <label for="movieGenero" class="form-label">Genero <span style="color:red">*</span></label>
+                    <input type="text" class="form-control" id="movieGenero" required />
+                </div>
+     
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="movieEstreno" class="form-label">Año Estreno <span style="color:red">*</span></label>
+                        <input type="number" min="0" step="1" class="form-control" id="movieEstreno" required />
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="movieDuracion" class="form-label">Duracion <span style="color:red">*</span></label>
+                        <input type="number" step="1" class="form-control" id="movieDuracion" required />
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="movieDate" class="form-label">Fecha de Creacion <span style="color:red">*</span></label>
+                  <input type="date" id="movieDate" class="form-control" required>
+                </div> 
+              </div>
+     
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="saveMovie">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+     
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+              integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+              crossorigin="anonymous"></script>
+     
+      <script type="module" src=""></script>
+      
+    
+</body>
+</html>

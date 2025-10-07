@@ -1,0 +1,22 @@
+body{
+    background: #f8f9fa;
+}
+
+.container{
+    padding-top: 20px;
+}
+
+.table{
+    border-radius: 0.5rem;
+    box-shadow: 0.25rem 0.5rem rgb(0, 0, 0.05);
+    background: #fff;
+}
+
+#itemTable td{
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.navbar-brand{
+    font-size: 1.5rem;
+}
